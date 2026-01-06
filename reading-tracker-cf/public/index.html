@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>阅读记录</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>阅读记录</h1>
+    <p class="muted">小组内部 · 多人 · 每日记录 · 自动累计进度</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>选择用户</h2>
+      <div class="row">
+        <select id="userSelect"></select>
+        <button id="addUserBtn">新增用户</button>
+      </div>
+      <p class="muted">提示：小组内部建议每人一个用户；选中后会记住。</p>
+    </section>
+
+    <section class="card">
+      <h2>书库</h2>
+      <div class="row">
+        <button id="addBookBtn">新增书籍</button>
+        <button id="assignBtn">给当前用户分配书籍</button>
+      </div>
+      <div id="booksList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>今日记录</h2>
+      <form id="logForm" class="form">
+        <label>
+          选择书籍
+          <select id="bookForLog"></select>
+        </label>
+
+        <div class="row">
+          <label class="grow">
+            日期
+            <input id="logDate" type="date" required />
+          </label>
+          <label class="grow">
+            阅读页数（本次）
+            <input id="pagesRead" type="number" min="0" value="0" required />
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="grow">
+            阅读分钟
+            <input id="minutes" type="number" min="0" value="0" />
+          </label>
+          <label class="grow">
+            备注
+            <input id="note" type="text" placeholder="可选" />
+          </label>
+        </div>
+
+        <button type="submit">保存今日记录</button>
+        <p id="formMsg" class="muted"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>日志</h2>
+      <div class="row">
+        <select id="bookForLogs"></select>
+        <button id="refreshLogsBtn">刷新</button>
+      </div>
+      <div id="logs" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="container muted">
+    存储：Cloudflare D1（SQLite） · 托管：Cloudflare Pages + Functions
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
